@@ -1,0 +1,410 @@
+:root {
+  --primary-color: #63d471;
+  --ink: #17211b;
+  --bg-color: #f6f4ef;
+  --panel-bg: #fffdf8;
+  --card-bg: linear-gradient(145deg, #ffffff 0%, #f3f8ee 58%, #e9f2ff 100%);
+  --line: rgba(23, 33, 27, 0.12);
+  --text: #17211b;
+  --muted: #667069;
+  --blue: #446df6;
+  --gold: #d89b3d;
+  --shadow: 0 18px 50px rgba(23, 33, 27, 0.11);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(99, 212, 113, 0.2), transparent 28%),
+    radial-gradient(circle at 88% 20%, rgba(68, 109, 246, 0.12), transparent 28%),
+    linear-gradient(180deg, #fffdf8 0%, #f6f4ef 62%, #eef3e9 100%);
+  color: var(--text);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.vibe-container {
+  width: min(500px, 100%);
+  margin: auto;
+  padding: 40px 20px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 253, 248, 0.88);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(22px);
+}
+
+.step-content {
+  display: none;
+}
+
+.step-content.active {
+  display: block;
+  animation: fadeIn 0.5s ease forwards;
+}
+
+.vibe-logo {
+  width: 44px;
+  height: 44px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  display: block;
+  object-fit: cover;
+  box-shadow: 0 12px 26px rgba(23, 33, 27, 0.16);
+}
+
+.vibe-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2rem, 9vw, 3.7rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.vibe-subtitle {
+  margin: 16px 0 28px;
+  color: var(--muted);
+  font-size: 0.98rem;
+  line-height: 1.65;
+}
+
+form,
+.result-shell,
+.user-info-grid,
+#recommendation-list {
+  display: grid;
+  gap: 16px;
+}
+
+.input-group {
+  display: grid;
+  gap: 8px;
+}
+
+label {
+  display: grid;
+  gap: 4px;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+label span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  outline: none;
+  background: #fffefa;
+  color: var(--text);
+  font: inherit;
+  padding: 0 14px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(99, 212, 113, 0.16);
+}
+
+button,
+.community-link {
+  width: 100%;
+  min-height: 48px;
+  display: grid;
+  place-items: center;
+  padding: 15px;
+  border: none;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #fffefa;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 900;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+button:hover,
+.community-link:hover {
+  filter: brightness(1.04);
+  box-shadow: 0 14px 28px rgba(23, 33, 27, 0.18);
+}
+
+.secondary {
+  border: 1px solid var(--line);
+  background: #fffefa;
+  color: var(--ink);
+}
+
+.id-card-glow {
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 30px;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--card-bg);
+  box-shadow: var(--shadow);
+}
+
+.id-card-glow::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.7), transparent);
+  transform: translateX(-100%);
+  animation: scan 4s ease-in-out infinite;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+  color: var(--blue);
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.card-body {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 24px;
+}
+
+.intent-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.45rem;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+.intent-subtitle {
+  margin: -10px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.intent-options {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.intent-options legend {
+  width: 1px;
+  height: 1px;
+  position: absolute;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+}
+
+.intent-option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.62);
+  cursor: pointer;
+  transition: border-color 0.3s, box-shadow 0.3s, background 0.3s;
+}
+
+.intent-option:has(input:checked) {
+  border-color: rgba(99, 212, 113, 0.8);
+  background: rgba(99, 212, 113, 0.13);
+  box-shadow: 0 12px 28px rgba(99, 212, 113, 0.16);
+}
+
+.intent-option input {
+  width: 18px;
+  min-height: 18px;
+  accent-color: var(--primary-color);
+}
+
+.intent-option span {
+  overflow-wrap: anywhere;
+}
+
+.user-info {
+  min-height: 82px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.58);
+}
+
+.label,
+.value {
+  margin: 0;
+}
+
+.label {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 900;
+}
+
+.value {
+  margin-top: 7px;
+  color: var(--text);
+  font-size: 1.1rem;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+}
+
+.recommendations {
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: var(--panel-bg);
+  box-shadow: var(--shadow);
+}
+
+.recommendations h2 {
+  margin: 0 0 18px;
+  color: var(--ink);
+  font-size: 1.25rem;
+  letter-spacing: 0;
+}
+
+#recommendation-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#recommendation-list li {
+  min-height: 66px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fffefa;
+}
+
+#recommendation-list strong {
+  display: block;
+  color: var(--ink);
+}
+
+#recommendation-list a {
+  display: block;
+  color: var(--blue);
+  font-weight: 800;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+
+#recommendation-list a:hover {
+  color: #2e55d6;
+}
+
+#recommendation-list span {
+  display: block;
+  margin-top: 3px;
+  color: var(--gold);
+  font-size: 0.88rem;
+  font-weight: 800;
+  line-height: 1.5;
+}
+
+#recommendation-list small {
+  display: block;
+  margin-top: 6px;
+  color: #59655e;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.actions {
+  display: grid;
+  gap: 12px;
+}
+
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 11px 14px;
+  border: 1px solid rgba(23, 33, 27, 0.12);
+  border-radius: 8px;
+  background: rgba(23, 33, 27, 0.96);
+  color: #fffefa;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scan {
+  0%,
+  45% {
+    transform: translateX(-100%);
+  }
+
+  75%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (max-width: 560px) {
+  body {
+    padding: 12px;
+  }
+
+  .vibe-container {
+    padding: 28px 16px;
+    border-radius: 16px;
+  }
+
+  .id-card-glow,
+  .recommendations {
+    padding: 20px;
+  }
+}

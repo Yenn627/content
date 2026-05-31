@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Welcome Aboard</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main id="onboarding-app" class="vibe-container">
+      <section id="step-1" class="step-content active" aria-labelledby="app-title">
+        <img class="vibe-logo" src="assets/logo.jpg" alt="Superlinear AI logo">
+        <h1 id="app-title" class="vibe-title">Welcome Aboard</h1>
+        <p class="vibe-subtitle">第一次来到社区？我们会从与你最相关、最有帮助的内容开始，为你定制一条专属浏览路径。</p>
+
+        <form id="identity-form">
+          <div class="input-group">
+            <label for="user-location">你的物理坐标</label>
+            <select id="user-location" required>
+              <option value="">请选择...</option>
+              <option value="国内">国内</option>
+              <option value="美国">北美</option>
+              <option value="澳洲">澳洲</option>
+              <option value="欧洲">欧洲</option>
+              <option value="其它">其它</option>
+            </select>
+          </div>
+
+          <div class="input-group">
+            <label for="user-occupation">你的职业身份</label>
+            <select id="user-occupation" required>
+              <option value="">请选择...</option>
+              <option value="程序员">程序员</option>
+              <option value="内容工作者">内容工作者</option>
+              <option value="白领">白领</option>
+              <option value="创业者">创业者</option>
+              <option value="学生">学生</option>
+              <option value="业务需求老板">业务需求老板</option>
+              <option value="Gap期摸索中">Gap期摸索中</option>
+            </select>
+          </div>
+
+          <button type="submit" id="generate-btn">继续匹配内容</button>
+        </form>
+      </section>
+
+      <section id="step-2" class="step-content" aria-labelledby="intent-title">
+        <div class="result-shell">
+          <form id="intent-form" class="id-card-glow">
+            <div class="card-header">
+              <span>CONTENT ROUTER</span>
+              <span id="display-tier">PUBLIC POSTS ONLY</span>
+            </div>
+            <div class="card-body">
+              <h2 id="intent-title" class="intent-title">你现在最想先探索哪件事？</h2>
+              <p class="intent-subtitle" id="identity-summary">系统会优先匹配公开板块里的高相关、高互动内容。</p>
+              <fieldset class="intent-options">
+                <legend>选择一个方向</legend>
+                <label class="intent-option">
+                  <input type="radio" name="interest" value="opportunity" required>
+                  <span>找招聘、合作，或转行机会</span>
+                </label>
+                <label class="intent-option">
+                  <input type="radio" name="interest" value="same-role" required>
+                  <span id="same-role-label">看看这个身份的人都在做什么</span>
+                </label>
+                <label class="intent-option">
+                  <input type="radio" name="interest" value="projects" required>
+                  <span>围观 AI 实战项目</span>
+                </label>
+                <label class="intent-option">
+                  <input type="radio" name="interest" value="beginner" required>
+                  <span>我是 AI 小白，想从入门内容开始</span>
+                </label>
+              </fieldset>
+              <button type="submit" id="route-btn">生成推荐</button>
+            </div>
+          </form>
+
+          <div class="recommendations">
+            <h2 id="recommendation-title">你的社区入口</h2>
+            <ul id="recommendation-list"></ul>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="restart-btn" class="secondary">重新生成</button>
+          <a id="community-link" class="community-link" href="https://www.superlinear.academy/">进入社区 Feed</a>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
